@@ -10,13 +10,14 @@
 .ui{font-family:Manrope,system-ui,sans-serif;background:#17141d;color:#f3ece0;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
 .ui button{font:inherit;font-weight:700;border:1px solid #d4ad55;background:transparent;color:#e7c675;border-radius:999px;padding:10px 18px;cursor:pointer}
 .ui button.on{background:#d4ad55;color:#17141d}
-.ui .save{background:#d4ad55;color:#17141d}
+.ui .save{background:#d4ad55;color:#17141d;font-weight:700;border-radius:999px;padding:10px 18px;text-decoration:none;display:inline-block}
+.ui .dl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .ui .hint{flex-basis:100%;text-align:center;font-size:13px;color:#b9afc6}
 html{background:#e9e4dc}
 #doc{max-width:210mm;margin:16px auto;background:#fff;padding:16mm;box-sizing:border-box}
 #doc .cover.dark{margin:-16mm -16mm 16mm;width:auto;max-width:none}
 .msg{font-family:Manrope,sans-serif;max-width:560px;margin:60px auto;padding:0 16px;text-align:center;color:#2a2230}
-@media (max-width:640px){.ui{gap:6px;padding:8px 10px}.ui button{padding:7px 12px;font-size:14px}.ui .hint{font-size:12px}#doc{padding:6mm;margin:0}#doc .cover.dark{margin:-6mm -6mm 6mm;height:auto;min-height:150vw}}
+@media (max-width:640px){.ui{gap:6px;padding:8px 10px}.ui .save{padding:7px 12px;font-size:14px}.ui button{padding:7px 12px;font-size:14px}.ui .hint{font-size:12px}#doc{padding:6mm;margin:0}#doc .cover.dark{margin:-6mm -6mm 6mm;height:auto;min-height:150vw}}
 @media print{.ui,#how{display:none}html{background:#fff}#doc{max-width:none;margin:0;padding:0}#doc .cover.dark{margin:0;width:210mm;height:297mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 #how{border:1px solid #d4ad55;border-radius:18px;background:#221d2b;color:#f3ece0;font-family:Manrope,system-ui,sans-serif;padding:22px;width:min(480px,calc(100vw - 32px))}
@@ -34,10 +35,10 @@ html{background:#e9e4dc}
 <div class="ui" id="ui" hidden>
   <button type="button" data-v="short">Кратко и по делу</button>
   <button type="button" data-v="full">Полная версия</button>
-  <button type="button" class="save" id="save">Сохранить PDF</button>
+  <div class="dl"><a class="save" id="dl-short" href="#">Скачать «Кратко и по делу»</a><a class="save" id="dl-full" href="#">Скачать полную версию</a></div>
+  <div class="hint" id="dl-wait" hidden>Собираю файл, это занимает до минуты. Он скачается сам, страницу не закрывайте.</div>
   <div class="hint">Сохраните ссылку на эту страницу, по ней расшифровка открывается в любой момент.</div>
 </div>
-<dialog id="how"><h3>Как сохранить файл</h3><ol id="how-steps"></ol><div class="row"><button type="button" class="go" id="how-go">Открыть окно сохранения</button><button type="button" class="x" id="how-x">Закрыть</button></div></dialog>
 <div id="doc"><p class="msg">Загружаю вашу прогностику…</p></div>
 <script>
 (function () {
@@ -130,17 +131,11 @@ fetch('prog2027.json').then(r => r.json()).then(D => {
     document.title = 'Прогностика 2027 ' + (full ? 'полная' : 'кратко') + ' ' + (data.n || '') + ' ' + data.d;
   };
   document.querySelectorAll('.ui [data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v === 'full')));
-  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua), safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
-  const steps = ios ? ['Нажмите кнопку ниже, откроется окно печати.', 'Нажмите на значок <b>Поделиться</b> (квадрат со стрелкой) вверху окна.', 'Выберите <b>Сохранить в Файлы</b> или отправьте файл себе в Телеграм.']
-    : android ? ['Нажмите кнопку ниже, откроется окно печати.', 'Вверху, где выбран принтер, нажмите на стрелочку и выберите <b>Сохранить как PDF</b>.', 'Нажмите круглую кнопку <b>PDF</b> и выберите папку.']
-    : safari ? ['Нажмите кнопку ниже, откроется окно печати.', 'Внизу слева нажмите <b>PDF</b> и выберите <b>Сохранить как PDF</b>.', 'Выберите папку и нажмите <b>Сохранить</b>.']
-    : ['Нажмите кнопку ниже, откроется окно печати.', 'В строке <b>Принтер</b> (или «Назначение») выберите <b>Сохранить как PDF</b>.', 'Нажмите <b>Сохранить</b> и выберите папку. Печатать ничего не нужно.'];
-  document.getElementById('how-steps').innerHTML = steps.map(x => '<li>' + x + '</li>').join('') + '<li>Повторите для второй версии: переключите «Кратко и по делу» или «Полная версия» вверху страницы.</li>';
-  const how = document.getElementById('how');
-  document.getElementById('save').addEventListener('click', () => { how.showModal ? how.showModal() : window.print(); });
-  document.getElementById('how-x').addEventListener('click', () => how.close());
-  document.getElementById('how-go').addEventListener('click', () => { how.close(); setTimeout(() => window.print(), 150); });
+  const k0 = q.get('k') || '', W = 'https://prognostika.ustinova-arhetipy.workers.dev/pdf?k=' + encodeURIComponent(k0) + '&v=';
+  ['short', 'full'].forEach(v => { const a = document.getElementById('dl-' + v); a.href = W + v;
+    a.addEventListener('click', () => { const w = document.getElementById('dl-wait'); w.hidden = false; clearTimeout(w._t); w._t = setTimeout(() => { w.hidden = true; }, 60000); }); });
   show(q.get('v') === 'full');
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => document.body.classList.add('ready'));
 }).catch(() => { doc.innerHTML = '<p class="msg">Не получилось загрузить. Обновите страницу.</p>'; });
 })();
 </script>
