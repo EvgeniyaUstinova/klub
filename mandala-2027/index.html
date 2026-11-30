@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Мандала 2027</title>
+<title>Прогностика 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap">
 <style>
@@ -83,15 +83,15 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 <div class="wrap">
   <header>
     <div class="label">Евгения Устинова · архетипы</div>
-    <h1>Твоя мандала 2027</h1>
-    <p class="lead">Введи дату рождения и посмотри, какие архетипы стоят в твоих позициях на 2027 год, год Силы.</p>
+    <h1>Твоя прогностика на 2027 год</h1>
+    <p class="lead">Введи дату рождения и посчитай, о чём будет твой 2027.</p>
   </header>
 
   <form id="f" novalidate>
     <div class="row">
-      <label><span>День</span><input id="d" type="number" inputmode="numeric" min="1" max="31" placeholder="15"></label>
+      <label><span>День</span><input id="d" type="number" inputmode="numeric" min="1" max="31"></label>
       <label><span>Месяц</span><select id="m"></select></label>
-      <label><span>Год</span><input id="y" type="number" inputmode="numeric" min="1900" max="2026" placeholder="1990"></label>
+      <label><span>Год</span><input id="y" type="number" inputmode="numeric" min="1900" max="2026"></label>
     </div>
     <div class="err" id="err"></div>
     <button class="btn" type="submit">Посчитать мандалу</button>
@@ -120,7 +120,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
   </div>
   <section class="offer" id="offer">
     <div class="label">Расшифровка прогностики 2027</div>
-    <h2>Ваш год Силы по шагам: два файла под вашу дату</h2>
+    <h2>Ваш год Силы по шагам. Индивидуальная расшифровка вашей прогностики на год</h2>
     <div class="covers">
       <figure><img src="prev/short-01.jpg" alt="Обложка краткой версии" loading="lazy"><figcaption><b>Кратко и по делу</b>около 20 страниц</figcaption></figure>
       <figure><img src="prev/full-01.jpg" alt="Обложка полной версии" loading="lazy"><figcaption><b>Полная версия. Мне интересно почитать</b>около 45 страниц</figcaption></figure>
@@ -238,6 +238,7 @@ function calc(d, m, y) {
 }
 
 const sel = document.getElementById("m");
+{ const o0 = document.createElement("option"); o0.value = ""; o0.textContent = ""; o0.selected = true; sel.appendChild(o0); }
 MONTHS.forEach((n, i) => { const o = document.createElement("option"); o.value = i + 1; o.textContent = n; sel.appendChild(o); });
 
 function pt(r, a) { const t = (a - 90) * Math.PI / 180; return [300 + r * Math.cos(t), 300 + r * Math.sin(t)]; }
@@ -279,7 +280,7 @@ document.getElementById("f").addEventListener("submit", e => {
   e.preventDefault();
   const d = +document.getElementById("d").value, m = +sel.value, y = +document.getElementById("y").value;
   const err = document.getElementById("err");
-  const ok = d >= 1 && d <= 31 && y >= 1900 && y <= 2026 && new Date(y, m - 1, d).getDate() === d;
+  const ok = m >= 1 && d >= 1 && d <= 31 && y >= 1900 && y <= 2026 && new Date(y, m - 1, d).getDate() === d;
   if (!ok) { err.textContent = "Проверь дату рождения."; return; }
   err.textContent = "";
   const v = calc(d, m, y);
@@ -293,7 +294,7 @@ var PAYFORM = "https://arhetipy.payform.ru/";
   var base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '').replace(/\/?$/, '/');
   document.getElementById('pay-open').addEventListener('click', function () {
     var d = document.getElementById('d').value, y = document.getElementById('y').value, m = sel.value;
-    if (d && y && !form.elements.date.value) form.elements.date.value = String(d).padStart(2, '0') + '.' + String(m).padStart(2, '0') + '.' + y;
+    if (d && y && m && !form.elements.date.value) form.elements.date.value = String(d).padStart(2, '0') + '.' + String(m).padStart(2, '0') + '.' + y;
     note.hidden = true;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
