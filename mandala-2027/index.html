@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прогностика 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #17141d; --surface: #221d2b; --ink: #f3ece0; --muted: #b9afc6; --line: #3a3148;
+  --gold: #d4ad55; --gold-soft: #e7c675; --gold-ink: #17141d;
+  --display: "Prata", Georgia, serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; line-height: 1.2; }
+p { margin: 0; }
+.label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+header { padding: 40px 0 24px; display: grid; gap: 12px; }
+h1 { font-size: clamp(32px, 7vw, 48px); }
+.lead { color: var(--muted); max-width: 52ch; }
+form { background: var(--surface); border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.row { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: 10px; }
+label span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+input:focus-visible, select:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; background: var(--gold); color: var(--gold-ink); padding: 14px 22px; border-radius: 999px; text-align: center; text-decoration: none; display: inline-block; }
+.btn:hover { background: var(--gold-soft); }
+.err { color: #f08a7a; font-size: 14px; min-height: 1em; }
+#res { display: none; padding-top: 32px; gap: 28px; }
+#res.on { display: grid; }
+.mandala { width: 100%; max-width: 560px; justify-self: center; }
+.mandala text { font-family: var(--body); }
+h2 { font-size: clamp(24px, 5vw, 30px); }
+.group { display: grid; gap: 12px; }
+.pos { background: var(--surface); border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; }
+.num { font-family: var(--display); font-size: 30px; color: var(--gold-soft); line-height: 1; text-align: center; padding-top: 4px; font-variant-numeric: tabular-nums; }
+.pos h3 { font-size: 19px; }
+.pos .arch { color: var(--gold-soft); font-weight: 700; margin-top: 2px; }
+.pos .what { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.pos .code { font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+.cta { display: grid; gap: 12px; justify-items: start; }
+.cta p { color: var(--muted); }
+.note { color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr 1fr; } .row label:last-child { grid-column: 1 / -1; } }
+
+.offer { border: 1px solid var(--gold); border-radius: 18px; padding: 24px 20px; display: grid; gap: 18px; }
+.covers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.covers figure { margin: 0; display: grid; gap: 8px; }
+.covers img, .pages img { width: 100%; border-radius: 10px; display: block; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.covers figcaption { font-size: 14px; color: var(--muted); }
+.covers b { color: var(--gold-soft); display: block; font-size: 16px; }
+.pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.files { display: grid; gap: 14px; }
+.file { background: var(--surface); border-radius: 14px; padding: 18px; display: grid; gap: 8px; }
+.file h3 { font-size: 21px; color: var(--gold-soft); }
+.file ul { margin: 0; padding-left: 20px; } .file li { margin-bottom: 4px; } .file li::marker { color: var(--gold); }
+.plate { background: var(--surface); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 14px 18px; }
+.price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.price b { font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--gold-soft); }
+dialog { border: 1px solid var(--gold); border-radius: 18px; background: var(--surface); color: var(--ink); padding: 0; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+.form { padding: 22px; display: grid; gap: 12px; }
+.form label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.form .check input { width: auto; margin-top: 4px; }
+.form .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn.ghost { background: transparent; color: var(--gold-soft); border: 1px solid var(--gold); }
+.legal details { background: var(--surface); border-radius: 12px; padding: 14px 18px; font-size: 14px; color: var(--muted); }
+.legal summary { cursor: pointer; color: var(--ink); }
+.legal h4 { font-family: var(--body); font-size: 14px; margin: 12px 0 4px; color: var(--ink); }
+@media (max-width: 520px) { .pages { grid-template-columns: 1fr 1fr; } .pages img:last-child { display: none; } .form .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="label">Евгения Устинова · архетипы</div>
+    <h1>Твоя прогностика на 2027 год</h1>
+    <p class="lead">Введи дату рождения и посчитай, о чём будет твой 2027.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <div class="row">
+      <label><span>День</span><input id="d" type="number" inputmode="numeric" min="1" max="31"></label>
+      <label><span>Месяц</span><select id="m"></select></label>
+      <label><span>Год</span><input id="y" type="number" inputmode="numeric" min="1900" max="2026"></label>
+    </div>
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit">Посчитать мандалу</button>
+  </form>
+
+  <div id="res">
+    <svg class="mandala" id="svg" viewBox="0 0 600 600" role="img" aria-label="Мандала 2027"></svg>
+
+    <div class="group">
+      <div class="label">6 позиций прогностики</div>
+      <div id="main"></div>
+    </div>
+
+    <div class="group">
+      <div class="label">6 теней года</div>
+      <div id="shadow"></div>
+    </div>
+
+
+    <div class="cta">
+      <h2>Что всё это значит именно для тебя</h2>
+      <p>В расшифровке каждая позиция описана для твоего архетипа: как пройти экзамен года, где утекает энергия и на что опираться весь год.</p>
+      <a class="btn" id="buy" href="#offer">Хочу расшифровку</a>
+    </div>
+    <p class="note">Архетипы показывают, где будет легко, а где придётся постараться. Как прожить год, решаешь ты.</p>
+  </div>
+  <section class="offer" id="offer">
+    <div class="label">Расшифровка прогностики 2027</div>
+    <h2>Ваш год Силы по шагам. Индивидуальная расшифровка вашей прогностики на год</h2>
+    <div class="covers">
+      <figure><img src="prev/short-01.jpg" alt="Обложка краткой версии" loading="lazy"><figcaption><b>Кратко и по делу</b>около 20 страниц</figcaption></figure>
+      <figure><img src="prev/full-01.jpg" alt="Обложка полной версии" loading="lazy"><figcaption><b>Полная версия. Мне интересно почитать</b>около 45 страниц</figcaption></figure>
+    </div>
+    <div class="files">
+      <div class="file">
+        <h3>Кратко и по делу</h3>
+        <p>Для тех, кто любит суть без лишнего.</p>
+        <ul>
+          <li>Ваша мандала 2027 с архетипами во всех 12 позициях.</li>
+          <li>6 позиций прогностики: с чего начнётся год, урок года, экзамен года, эмоциональное напряжение, новый паттерн поведения, проверочная тема.</li>
+          <li>6 теней года: автоматический сценарий, слепая зона, теневая потребность, энергетическая дыра, теневой ресурс, потребность души.</li>
+          <li>В каждой позиции: что будет происходить, на что опереться, что делать и вопросы к себе.</li>
+        </ul>
+      </div>
+      <div class="file">
+        <h3>Полная версия. Мне интересно почитать</h3>
+        <p>Для тех, кто хочет глубже понять себя и свой год.</p>
+        <ul>
+          <li>Всё из краткой версии.</li>
+          <li>Вступление про год Силы: кто такая Сила, как прожить этот год неправильно и как правильно, два вида испытаний, где скрывается ваша настоящая сила.</li>
+          <li>Карта архетипа у каждой позиции и объяснение, что эта позиция значит.</li>
+          <li>Ваш базовый архетип: дар, тень и что предлагает вам 2027 год.</li>
+          <li>Сцены из жизни и то, как позиция проявится в деньгах, отношениях, теле и реализации.</li>
+          <li>Закон года, парадокс года и ваша новая форма в уроке.</li>
+          <li>Итоговая страница «Твой 2027 на одной странице» и пять главных шагов года.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pages">
+      <img src="prev/fp-03.jpg" alt="Страница вступления про год Силы" loading="lazy">
+      <img src="prev/fp-11.jpg" alt="Страница позиции с картой архетипа" loading="lazy">
+      <img src="prev/fp-20.jpg" alt="Страница экзамена года" loading="lazy">
+    </div>
+    <p class="plate">Прогностика не предсказание, а внутренняя психологическая работа. Она для тех, кто готов узнать себя ближе и развивать в себе качества, чтобы год пошёл по положительному сценарию. Прогностика показывает положительный вектор: куда идти, чтобы взять максимум. И отрицательный: зная его, можно не оступиться.</p>
+    <p class="plate">Все расшифровки Евгения исследовала за 8 лет обучения и работы с архетипами и прогностикой на тысячах реальных судеб. Это точные и глубокие тексты, большая ценность, а не просто PDF-файлик.</p>
+    <div class="price"><b>6 990 ₽</b><span>оба файла сразу после оплаты</span></div>
+    <button class="btn" type="button" id="pay-open">Получить расшифровку</button>
+    <p class="note">После оплаты откроется страница с вашей расшифровкой. Там можно сохранить оба файла в PDF.</p>
+  </section>
+
+  <section class="legal">
+    <details>
+      <summary>Договор-оферта</summary>
+      <h4>1. Предмет</h4>
+      <p>Исполнитель предоставляет Заказчику персональную расшифровку «Прогностика 2027» в формате коучинга и саморазвития с использованием модели архетипов как инструмента: мандала года по дате рождения и описание её позиций, в двух электронных файлах.</p>
+      <h4>2. Стоимость и оплата</h4>
+      <p>Стоимость 6 990 рублей. Оплата производится полностью через платёжный сервис на сайте. Оплата означает полное принятие условий оферты.</p>
+      <h4>3. Порядок оказания услуг</h4>
+      <p>Перед оплатой Заказчик заполняет анкету: имя, дату рождения и контакт для связи. Сразу после оплаты Заказчику открывается страница с расшифровкой, где её можно сохранить в PDF. Если страница не открылась, Исполнитель присылает расшифровку в Telegram или WhatsApp.</p>
+      <h4>4. Ограничения</h4>
+      <p>Расшифровка носит информационный характер, не является медицинской, психологической или юридической помощью. Решения Заказчик принимает самостоятельно. Материалы запрещено копировать и распространять без согласия Исполнителя.</p>
+      <h4>5. Возврат</h4>
+      <p>Расшифровка является цифровым материалом и предоставляется сразу после оплаты. Если расшифровка не была получена, Заказчик пишет Исполнителю, и вопрос решается по договорённости сторон в соответствии с законодательством РФ.</p>
+      <h4>6. Реквизиты Исполнителя</h4>
+      <p>ИП Устинова Евгения Андреевна, ИНН 450601673518, ОГРНИП 323450000009718, электронная почта 89122545000@yandex.ru.</p>
+    </details>
+  </section>
+</div>
+
+<dialog id="order" aria-labelledby="order-title">
+  <form class="form" id="order-form" method="dialog" novalidate>
+    <h3 id="order-title">Анкета</h3>
+    <p>Расшифровка прогностики 2027, 6 990 ₽</p>
+    <label>Имя<input name="name" required autocomplete="name"></label>
+    <label>Телефон<input name="phone" type="tel" required autocomplete="tel" value="+7" minlength="12"></label>
+    <label>Дата рождения<input name="date" required placeholder="15.06.1990" inputmode="numeric"></label>
+    <div class="two">
+      <label>Куда написать<select name="messenger"><option>Telegram</option><option>WhatsApp</option></select></label>
+      <label>Ник или номер<input name="contact" required placeholder="@username"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="agree" required>Соглашаюсь с офертой и политикой конфиденциальности</label>
+    <p class="note" id="order-note" role="alert" hidden></p>
+    <div class="actions">
+      <button class="btn" type="submit">Перейти к оплате</button>
+      <button class="btn ghost" type="button" id="order-close">Закрыть</button>
+    </div>
+  </form>
+</dialog>
+
+
+<script>
+const NAMES = ["", "Маг","Жрица","Императрица","Император","Жрец","Влюблённые","Колесница","Справедливость","Отшельник","Колесо Фортуны","Сила","Повешенный","Трансформация","Умеренность","Дьявол","Башня","Звезда","Луна","Солнце","Суд","Мир","Шут"];
+const MONTHS = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+const YEAR = 11; // 2027 = 2+0+2+7
+
+const MAIN = [
+  ["ПТГ", "Проверочная тема года", "Ситуация, через которую тебя проверят."],
+  ["МНГ", "Твой новый паттерн поведения", "Его необходимо освоить в 2027 году и применять для принятия решений."],
+  ["ЭГ",  "Экзамен года", "Важно пройти: очень сильно влияет на финансовое положение и качество жизни в этом и следующем году."],
+  ["УГ",  "Твой урок 2027 года", "Про что будет 2027, чему он будет тебя учить."],
+  ["ПГ",  "С чего начнётся твой 2027", "Какую энергию важно в себе взрастить."],
+  ["ЭНГ", "Эмоциональное напряжение года", "Что, кто и какие сценарии будут уводить в минус и съедать твою энергию."]
+];
+const SHADOW = [
+  ["ТРГ", "Теневой ресурс года", "Сила, на которую можно опираться весь год при любых обстоятельствах. Она поможет положительно прожить сценарий года."],
+  ["ИЭГ", "Потребность души года", "Истинное желание, которое требует душа."],
+  ["СПГ", "Автоматический сценарий", "Будет уводить в минус и не даст сдать экзамен года."],
+  ["СЗГ", "Слепая зона года", "Неосознаваемый страх, который будет мешать росту."],
+  ["ТПГ", "Теневая потребность года", "Энергия, которая в детстве была заблокирована. В 2027 году её важно раскрыть и позволить себе."],
+  ["ЭДГ", "Энергетическая дыра года", "Тема, из-за которой будет утекать вся энергия."]
+];
+
+const R = x => { while (x > 22) x -= 22; return x; };
+const digits = n => String(n).split("").reduce((a, c) => a + +c, 0);
+
+function calc(d, m, y) {
+  const p1 = R(d), p2 = m, p3 = R(digits(y));
+  const v = {};
+  v.ПГ = R(p1 + YEAR); v.УГ = R(p2 + YEAR); v.ЭГ = R(p3 + YEAR);
+  v.ЭНГ = R(v.ПГ + v.УГ); v.МНГ = R(v.УГ + v.ЭГ); v.ПТГ = R(v.ЭНГ + v.МНГ);
+  v.СПГ = R(v.МНГ + v.ЭГ); v.СЗГ = R(v.УГ + v.ЭНГ); v.ТПГ = R(v.ПГ + v.ЭНГ);
+  v.ЭДГ = R(v.ЭНГ + v.ПТГ); v.ТРГ = R(v.ПТГ + v.МНГ); v.ИЭГ = R(v.МНГ + v.УГ);
+  return v;
+}
+
+const sel = document.getElementById("m");
+{ const o0 = document.createElement("option"); o0.value = ""; o0.textContent = ""; o0.selected = true; sel.appendChild(o0); }
+MONTHS.forEach((n, i) => { const o = document.createElement("option"); o.value = i + 1; o.textContent = n; sel.appendChild(o); });
+
+function pt(r, a) { const t = (a - 90) * Math.PI / 180; return [300 + r * Math.cos(t), 300 + r * Math.sin(t)]; }
+
+function draw(v) {
+  const G = "#d4ad55", INK = "#f3ece0", MUT = "#b9afc6";
+  const RO = 205, RI = 125, ANG = [0, 60, 120, 180, 240, 300];
+  let s = `<circle cx="300" cy="300" r="${RO}" fill="none" stroke="${G}" stroke-width="1.4"/>`;
+  s += `<circle cx="300" cy="300" r="${RI + 32}" fill="none" stroke="${G}" stroke-width="1"/>`;
+  const tri = k => ANG.filter((_, i) => i % 2 === k).map(a => pt(RI, a).join(",")).join(" ");
+  s += `<polygon points="${tri(0)}" fill="none" stroke="${G}" stroke-width="1"/><polygon points="${tri(1)}" fill="none" stroke="${G}" stroke-width="1"/>`;
+  s += `<text x="300" y="296" text-anchor="middle" fill="${MUT}" font-size="12" letter-spacing="2">2027</text><text x="300" y="316" text-anchor="middle" fill="${G}" font-size="15" font-weight="700">11 Сила</text>`;
+  MAIN.forEach(([k], i) => {
+    const [x, y] = pt(RO, ANG[i]); const n = v[k];
+    s += `<circle cx="${x}" cy="${y}" r="30" fill="#17141d" stroke="${G}" stroke-width="1.4"/>`;
+    s += `<text x="${x}" y="${y + 9}" text-anchor="middle" fill="${INK}" font-size="24" font-weight="700">${n}</text>`;
+    let [lx, ly] = pt(RO + 52, ANG[i]);
+    if (Math.abs(x - 300) > 20) { lx = x; ly = y < 300 ? y - 50 : y + 50; }
+    s += `<text x="${lx}" y="${ly - 2}" text-anchor="middle" fill="${G}" font-size="12" font-weight="700" letter-spacing="1">${k}</text>`;
+    s += `<text x="${lx}" y="${ly + 14}" text-anchor="middle" fill="${MUT}" font-size="12" paint-order="stroke" stroke="#17141d" stroke-width="5">${NAMES[n]}</text>`;
+  });
+  SHADOW.forEach(([k], i) => {
+    const [x, y] = pt(RI, ANG[i]); const n = v[k];
+    s += `<circle cx="${x}" cy="${y}" r="22" fill="#17141d" stroke="${G}" stroke-width="1.1"/>`;
+    s += `<text x="${x}" y="${y + 7}" text-anchor="middle" fill="${INK}" font-size="18" font-weight="700">${n}</text>`;
+    const [lx, ly] = pt(RI - 44, ANG[i]);
+    s += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" fill="${G}" font-size="11" font-weight="700">${k}</text>`;
+  });
+  let wmk = `<g transform="rotate(-28 300 300)" fill="#e7c675" opacity=".09" font-size="16" font-weight="600" letter-spacing="1.5" pointer-events="none">`;
+  for (let row = -3; row < 12; row++) for (let col = -1; col < 4; col++)
+    wmk += `<text x="${col * 220 + (row % 2) * 110}" y="${row * 60 + 20}">Евгения Устинова</text>`;
+  s += wmk + `</g>`;
+  document.getElementById("svg").innerHTML = s;
+}
+
+function cards(list, v, el) {
+  el.innerHTML = list.map(([k, t, w]) =>
+    `<div class="pos" style="margin-bottom:10px"><div class="num">${v[k]}</div><div><div class="code">${k}</div><h3>${t}</h3><div class="arch">${NAMES[v[k]]}</div><p class="what">${w}</p></div></div>`).join("");
+}
+
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = +document.getElementById("d").value, m = +sel.value, y = +document.getElementById("y").value;
+  const err = document.getElementById("err");
+  const ok = m >= 1 && d >= 1 && d <= 31 && y >= 1900 && y <= 2026 && new Date(y, m - 1, d).getDate() === d;
+  if (!ok) { err.textContent = "Проверь дату рождения."; return; }
+  err.textContent = "";
+  const v = calc(d, m, y);
+  draw(v); cards(MAIN, v, document.getElementById("main")); cards(SHADOW, v, document.getElementById("shadow"));
+  const r = document.getElementById("res"); r.classList.add("on"); r.scrollIntoView({ behavior: "smooth" });
+});
+
+var PAYFORM = "https://arhetipy.payform.ru/";
+(function () {
+  var dlg = document.getElementById('order'), form = document.getElementById('order-form'), note = document.getElementById('order-note');
+  var base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '').replace(/\/?$/, '/');
+  document.getElementById('pay-open').addEventListener('click', function () {
+    var d = document.getElementById('d').value, y = document.getElementById('y').value, m = sel.value;
+    if (d && y && m && !form.elements.date.value) form.elements.date.value = String(d).padStart(2, '0') + '.' + String(m).padStart(2, '0') + '.' + y;
+    note.hidden = true;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  });
+  document.getElementById('order-close').addEventListener('click', function () { dlg.close(); });
+  form.elements.messenger.addEventListener('change', function () {
+    form.elements.contact.placeholder = this.value === 'WhatsApp' ? '+7 900 000-00-00' : '@username';
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var dm = /^(\d{1,2})[.\/ ](\d{1,2})[.\/ ](\d{4})$/.exec(f.date.value.trim());
+    var okDate = dm && new Date(+dm[3], +dm[2] - 1, +dm[1]).getDate() === +dm[1];
+    if (!form.checkValidity() || !okDate) {
+      note.textContent = !okDate ? 'Проверьте дату рождения: ДД.ММ.ГГГГ.' : (f.agree.checked ? 'Заполните, пожалуйста, все поля.' : 'Отметьте согласие с офертой.');
+      note.hidden = false; return;
+    }
+    var date = dm[1].padStart(2, '0') + '.' + dm[2].padStart(2, '0') + '.' + dm[3];
+    var k = btoa(unescape(encodeURIComponent(JSON.stringify({ n: f.name.value.trim(), d: date })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    var extra = 'Имя: ' + f.name.value + '; дата рождения: ' + date + '; ' + f.messenger.value + ': ' + f.contact.value + '; ссылка: ' + base + 'r/?k=' + k;
+    var q = new URLSearchParams();
+    q.set('do', 'pay');
+    q.set('order_id', 'prog2027auto-' + Date.now());
+    q.set('products[0][name]', 'Расшифровка прогностики 2027');
+    q.set('products[0][price]', '10'); // ТЕСТ, вернуть 6990
+    q.set('products[0][quantity]', '1');
+    q.set('customer_phone', f.phone.value);
+    q.set('customer_extra', extra);
+    q.set('urlSuccess', base + 'r/?k=' + k);
+    var url = PAYFORM + '?' + q.toString();
+    try { window.open(url, '_blank', 'noopener'); } catch (err) {}
+    note.textContent = '';
+    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Если страница оплаты не открылась, нажмите сюда';
+    note.appendChild(a); note.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
