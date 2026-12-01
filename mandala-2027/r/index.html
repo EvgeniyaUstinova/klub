@@ -31,12 +31,24 @@ html{background:#e9e4dc}
 #how .go{background:#d4ad55;color:#17141d} #how .x{background:transparent;color:#e7c675}
 </style>
 <style id="docstyle"></style>
+<script>
+window.hit = function (e) {
+  try {
+    var u = '0', key = 'm27_' + e + '_' + new Date().toISOString().slice(0, 10);
+    try { if (!localStorage.getItem(key)) { localStorage.setItem(key, '1'); u = '1'; } } catch (x) {}
+    var q = new URLSearchParams(location.search), src = q.get('utm_source') || q.get('from') || '';
+    if (!src && document.referrer) { try { var h = new URL(document.referrer).hostname; if (h !== location.hostname) src = h.replace(/^www\./, ''); } catch (x) {} }
+    var url = 'https://prognostika.ustinova-arhetipy.workers.dev/hit?e=' + e + '&u=' + u + '&src=' + encodeURIComponent(src);
+    if (navigator.sendBeacon) navigator.sendBeacon(url); else fetch(url, { mode: 'no-cors', keepalive: true });
+  } catch (x) {}
+};
+</script>
 </head>
 <body>
 <div class="ui" id="ui" hidden>
   <button type="button" data-v="short">Кратко и по делу</button>
   <button type="button" data-v="full">Полная версия</button>
-  <div class="dl"><a class="save" id="dl-short" href="#">⬇ Скачать «Кратко и по делу»</a><a class="save" id="dl-full" href="#">⬇ Скачать полную версию</a><a class="save tg" href="https://t.me/ustinova_arhetip_bot?start=link_1frcZtaPDI" target="_blank" rel="noopener">Получить оба файла в Телеграм</a></div>
+  <div class="dl"><a class="save" id="dl-short" href="#">⬇ Скачать «Кратко и по делу»</a><a class="save" id="dl-full" href="#">⬇ Скачать полную версию</a><a class="save tg" onclick="hit('tg')" href="https://t.me/ustinova_arhetip_bot?start=link_1frcZtaPDI" target="_blank" rel="noopener">Получить оба файла в Телеграм</a></div>
   <div class="hint" id="dl-wait" hidden>Собираю файл, это занимает до минуты. Он скачается сам, страницу не закрывайте.</div>
   <div class="hint">Сохраните ссылку на эту страницу, по ней расшифровка открывается в любой момент.</div>
 </div>
@@ -123,6 +135,7 @@ const doc = document.getElementById('doc');
 if (!data || !data.d) { doc.innerHTML = '<p class="msg">Ссылка неполная. Напишите Евгении в Телеграм <a href="https://t.me/zhenya_ustinova">@zhenya_ustinova</a>, и она пришлёт вашу прогностику.</p>'; return; }
 const [d, m, y] = data.d.split('.').map(Number);
 fetch('prog2027.json').then(r => r.json()).then(D => {
+  hit('paid');
   document.getElementById('ui').hidden = false;
   const show = full => {
     document.getElementById('docstyle').textContent = D[full ? 'css_full' : 'css_short'];
@@ -134,7 +147,7 @@ fetch('prog2027.json').then(r => r.json()).then(D => {
   document.querySelectorAll('.ui [data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v === 'full')));
   const k0 = q.get('k') || '', W = 'https://prognostika.ustinova-arhetipy.workers.dev/pdf?k=' + encodeURIComponent(k0) + '&v=';
   ['short', 'full'].forEach(v => { const a = document.getElementById('dl-' + v); a.href = W + v;
-    a.addEventListener('click', () => { const w = document.getElementById('dl-wait'); w.hidden = false; clearTimeout(w._t); w._t = setTimeout(() => { w.hidden = true; }, 60000); }); });
+    a.addEventListener('click', () => { hit('dl'); const w = document.getElementById('dl-wait'); w.hidden = false; clearTimeout(w._t); w._t = setTimeout(() => { w.hidden = true; }, 60000); }); });
   show(q.get('v') === 'full');
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => document.body.classList.add('ready'));
 }).catch(() => { doc.innerHTML = '<p class="msg">Не получилось загрузить. Обновите страницу.</p>'; });

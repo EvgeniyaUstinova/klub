@@ -78,6 +78,18 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .legal h4 { font-family: var(--body); font-size: 14px; margin: 12px 0 4px; color: var(--ink); }
 @media (max-width: 520px) { .pages { grid-template-columns: 1fr 1fr; } .pages img:last-child { display: none; } .form .two { grid-template-columns: 1fr; } }
 </style>
+<script>
+window.hit = function (e) {
+  try {
+    var u = '0', key = 'm27_' + e + '_' + new Date().toISOString().slice(0, 10);
+    try { if (!localStorage.getItem(key)) { localStorage.setItem(key, '1'); u = '1'; } } catch (x) {}
+    var q = new URLSearchParams(location.search), src = q.get('utm_source') || q.get('from') || '';
+    if (!src && document.referrer) { try { var h = new URL(document.referrer).hostname; if (h !== location.hostname) src = h.replace(/^www\./, ''); } catch (x) {} }
+    var url = 'https://prognostika.ustinova-arhetipy.workers.dev/hit?e=' + e + '&u=' + u + '&src=' + encodeURIComponent(src);
+    if (navigator.sendBeacon) navigator.sendBeacon(url); else fetch(url, { mode: 'no-cors', keepalive: true });
+  } catch (x) {}
+};
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -289,6 +301,7 @@ document.getElementById("f").addEventListener("submit", e => {
   err.textContent = "";
   const v = calc(d, m, y);
   draw(v); cards(MAIN, v, document.getElementById("main")); cards(SHADOW, v, document.getElementById("shadow"));
+  hit("calc");
   const r = document.getElementById("res"); r.classList.add("on"); r.scrollIntoView({ behavior: "smooth" });
 });
 
@@ -299,7 +312,7 @@ var PAYFORM = "https://arhetipy.payform.ru/";
   document.getElementById('pay-open').addEventListener('click', function () {
     var d = document.getElementById('d').value, y = document.getElementById('y').value, m = sel.value;
     if (d && y && m && !form.elements.date.value) form.elements.date.value = String(d).padStart(2, '0') + '.' + String(m).padStart(2, '0') + '.' + y;
-    note.hidden = true;
+    note.hidden = true; hit('buy');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
   document.getElementById('order-close').addEventListener('click', function () { dlg.close(); });
@@ -327,7 +340,7 @@ var PAYFORM = "https://arhetipy.payform.ru/";
     q.set('customer_phone', f.phone.value);
     q.set('customer_extra', extra);
     q.set('urlSuccess', base + 'r/?k=' + k);
-    var url = PAYFORM + '?' + q.toString();
+    var url = PAYFORM + '?' + q.toString(); hit('pay');
     try { window.open(url, '_blank', 'noopener'); } catch (err) {}
     note.textContent = '';
     var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
@@ -336,5 +349,6 @@ var PAYFORM = "https://arhetipy.payform.ru/";
   });
 })();
 </script>
+<script>hit("visit");</script>
 </body>
 </html>
