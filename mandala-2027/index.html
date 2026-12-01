@@ -77,6 +77,13 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .legal summary { cursor: pointer; color: var(--ink); }
 .legal h4 { font-family: var(--body); font-size: 14px; margin: 12px 0 4px; color: var(--ink); }
 @media (max-width: 520px) { .pages { grid-template-columns: 1fr 1fr; } .pages img:last-child { display: none; } .form .two { grid-template-columns: 1fr; } }
+.toplink { justify-self: end; font-size: 14px; color: var(--gold-soft, #e2bf6c); text-decoration: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; }
+.more { display: grid; gap: 14px; margin-top: 28px; }
+.svc { display: grid; gap: 10px; text-decoration: none; color: inherit; border: 1px solid var(--gold, #d4ad55); border-radius: 16px; padding: 22px; }
+.svc h3 { margin: 0; }
+.svc p { margin: 0; opacity: .85; }
+.svc-price { font-weight: 700; }
+.svc .btn { justify-self: start; }
 </style>
 <script>
 window.hit = function (e) {
@@ -94,6 +101,7 @@ window.hit = function (e) {
 <body>
 <div class="wrap">
   <header>
+    <a class="toplink" href="../mesto/">Другие услуги: куда переехать →</a>
     <div class="label">Евгения Устинова · архетипы</div>
     <h1>Твоя прогностика на 2027 год</h1>
     <p class="lead">Введи дату рождения и посчитай, о чём будет твой 2027.</p>
@@ -173,6 +181,17 @@ window.hit = function (e) {
     <button class="btn" type="button" id="pay-open">Получить расшифровку</button>
     <p class="note">После оплаты откроется страница с вашей расшифровкой. Оба файла можно сразу скачать в PDF или получить в Телеграм.</p>
     <p style="margin-top:14px"><a class="btn ghost" href="https://t.me/+mjYiTtzw1_YzNTU6" target="_blank" rel="noopener">Почитать отзывы о прогностиках</a></p>
+  </section>
+
+
+  <section class="more" id="more">
+    <div class="label">Другие услуги</div>
+    <a class="svc" href="../mesto/">
+      <h3>Куда переехать: город, страна и риски переезда</h3>
+      <p>Помогу принять решение о переезде, подобрать город или страну и увидеть риски. Где у вас лучше раскрывается онлайн-бизнес, где бизнес вживую, а куда лучше не ехать.</p>
+      <span class="svc-price">5 490 ₽ · отношения 2 490 ₽ · вместе 6 990 ₽</span>
+      <span class="btn">Подробнее</span>
+    </a>
   </section>
 
   <section class="legal">

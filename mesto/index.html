@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ваше место на карте</title>
+<title>Куда переехать</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap">
 <style>
@@ -32,7 +32,8 @@ h1 { font-size: clamp(34px, 6vw, 54px); }
 .btn { border: 0; font: inherit; cursor: pointer; display: inline-block; background: var(--gold); color: var(--gold-ink); text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 999px; text-align: center; }
 .btn:hover { background: var(--gold-soft); }
 .btn.ghost { background: transparent; color: var(--gold-soft); border: 1px solid var(--gold); }
-.globe { width: 100%; max-width: 300px; justify-self: center; aspect-ratio: 1; }
+.hero-img { border-radius: 50%; object-fit: cover; }
+.globe { width: 100%; max-width: 360px; justify-self: center; aspect-ratio: 1; }
 
 section { padding-block: 40px; border-top: 1px solid var(--line); display: grid; gap: 22px; }
 h2 { font-size: clamp(26px, 4vw, 34px); }
@@ -59,6 +60,9 @@ h2 { font-size: clamp(26px, 4vw, 34px); }
 .steps li { counter-increment: s; border-top: 2px solid var(--gold); padding-top: 12px; font-size: 16px; min-width: 0; }
 .steps li::before { content: counter(s); font-family: var(--display); font-size: 28px; color: var(--gold); display: block; line-height: 1; margin-bottom: 6px; }
 
+.pages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.pages img { width: 100%; border-radius: 8px; display: block; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+@media (max-width: 760px) { .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pages img:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; } }
 .facts { display: flex; flex-wrap: wrap; gap: 10px; }
 .fact { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
 .fact b { color: var(--gold-soft); font-weight: 700; }
@@ -87,7 +91,7 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font-size:
 
 @media (max-width: 760px) {
   header.hero { grid-template-columns: minmax(0, 1fr); padding-block: 32px; }
-  .globe { max-width: 190px; grid-row: 1; justify-self: start; }
+  .globe { max-width: 300px; grid-row: 1; justify-self: center; }
   .cards, .bundles, .steps { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -101,21 +105,20 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font-size:
   <header class="hero">
     <div class="hero-text">
       <span class="label">Персональная консультация по релокации</span>
-      <h1>Ваше место на карте</h1>
-      <p class="lead">Где вам жить, расти в деле и встретить своего человека.</p>
+      <h1>Куда переехать: город, страна и риски переезда</h1>
+      <p class="lead">Помогу принять решение о переезде, подобрать город или страну и заранее увидеть риски.</p>
       <p class="lead">Когда вы меняете место жизни, планеты вашей карты рождения переходят в другие дома. Это называется релокацией карты, или астрокартографией. Вместе с домами меняется то, какие сферы жизни выходят на первый план, а значит и ваш событийный ряд.</p>
       <div><a class="btn" href="#price">Выбрать разбор</a></div>
     </div>
-    <svg class="globe" viewBox="0 0 300 300" role="img" aria-label="Глобус с линиями">
-      <g class="spin" id="globe"></g>
-    </svg>
+    <img class="globe hero-img" src="prev/hero.jpg" alt="Девушка с чемоданом идёт по планете к новому городу">
+    <svg hidden viewBox="0 0 300 300"><g id="globe"></g></svg>
   </header>
 
   <section>
     <span class="label">Как это работает</span>
     <h2>Почему в одном городе всё идёт, а в другом стоит</h2>
     <div class="text">
-      <p>Мы берём дату, время и город рождения и строим вашу личную карту мира: какие места поддерживают дело, какие отношения, а какие забирают силы.</p>
+      <p>Мы берём дату, время и город рождения и строим вашу личную карту мира. Я смотрю, в какие дома встают планеты в каждом городе, и так нахожу места, где у вас сильнее всего раскрывается онлайн-бизнес, где бизнес вживую, где растёт популярность, а где жизнь будет тормозить.</p>
       <p>На выходе конкретные города с объяснением простым языком. Решение о переезде вы принимаете сами, разбор помогает сделать его осознанно.</p>
     </div>
   </section>
@@ -125,25 +128,29 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font-size:
     <h2>Выберите свой разбор</h2>
     <div class="cards">
       <div class="card">
-        <h3>Моё место на карте</h3>
-        <p class="what">Место для вашей максимальной реализации.</p>
+        <h3>Куда переехать: город, страна и риски переезда</h3>
+        <p class="what">Разбор, в котором я лично смотрю вашу карту и ваш запрос.</p>
         <ul>
-          <li>город, где дело растёт сильнее всего</li>
-          <li>что там раскрывается в деле и деньгах</li>
-          <li>места, где рост будет тормозить</li>
-          <li>если вы уже выбираете между городами или странами, дам обратную связь по каждому (до трёх вариантов)</li>
+          <li>около 150 городов мира и отдельно города России</li>
+          <li>топ-10 мест, где растут деньги онлайн</li>
+          <li>топ-10 мест для бизнеса вживую</li>
+          <li>топ-10 мест для популярности и роста аудитории</li>
+          <li>куда не ехать и чем рискуете в этих местах</li>
+          <li>если вы уже выбираете между городами или странами, отвечу по каждому: переезжать или нет (до трёх вариантов)</li>
+          <li>итоговая таблица: все места и для чего подходит каждое</li>
         </ul>
-        <span class="price">3 490 ₽</span>
+        <span class="price">5 490 ₽</span>
         <button class="btn" type="button" data-buy="karta">Оплатить</button>
       </div>
       <div class="card">
         <h3>Где и когда вы встретите своего человека</h3>
-        <p class="what">Отдельно или вместе с любым разбором.</p>
+        <p class="what">Отдельно или вместе с разбором переезда.</p>
         <ul>
-          <li>города, где сильнее всего зовёт партнёрство</li>
+          <li>города, где сильнее всего открыто партнёрство</li>
+          <li>места, где отношения складываются тяжело</li>
           <li>периоды по годам, когда окно для встречи открыто</li>
         </ul>
-        <span class="price">1 490 ₽</span>
+        <span class="price">2 490 ₽</span>
         <button class="btn" type="button" data-buy="lyubov">Оплатить</button>
       </div>
     </div>
@@ -151,11 +158,24 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font-size:
     <h3 style="font-size:24px;margin-top:10px">Вместе выгоднее</h3>
     <div class="bundles">
       <div class="bundle">
-        <h3>Моё место на карте + Где и когда вы встретите своего человека</h3>
-        <div class="row"><span class="price">4 480 ₽</span><s>4 980 ₽</s></div>
-        <p>Город для реализации и отдельно города и годы для встречи.</p>
+        <h3>Переезд + Где и когда вы встретите своего человека</h3>
+        <div class="row"><span class="price">6 990 ₽</span><s>7 980 ₽</s></div>
+        <p>Город и страна для жизни и дела, риски переезда и отдельно места и годы для встречи.</p>
         <button class="btn" type="button" data-buy="karta_lyubov">Оплатить комплект</button>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">Пример</span>
+    <h2>Как выглядит разбор</h2>
+    <p class="text" style="color:var(--muted)">Вы получаете PDF около 15 страниц, удобно читать с телефона. Вот несколько страниц из настоящего разбора.</p>
+    <div class="pages">
+      <img src="prev/rel-01.jpg" alt="Обложка разбора" loading="lazy">
+      <img src="prev/rel-02.jpg" alt="Как работает релокация и что в разборе" loading="lazy">
+      <img src="prev/rel-05.jpg" alt="Топ-10 мест для бизнеса вживую" loading="lazy">
+      <img src="prev/rel-10.jpg" alt="Куда не ехать и ответы на вопросы" loading="lazy">
+      <img src="prev/rel-12.jpg" alt="Итог: все места в одной таблице" loading="lazy">
     </div>
   </section>
 
@@ -198,9 +218,9 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font-size:
         <div class="doc">
           <p>Индивидуальный предприниматель Устинова Евгения Андреевна (ИНН 450601673518, ОГРНИП 323450000009718), далее Исполнитель, предлагает любому дееспособному лицу, далее Заказчик, заключить договор на оказание информационно-консультационных услуг в сфере коучинга и саморазвития на условиях ниже.</p>
           <h3>1. Предмет</h3>
-          <p>Исполнитель готовит для Заказчика персональную письменную консультацию по выбору места для жизни с использованием модели архетипов: «Моё место на карте», «Где и когда вы встретите своего человека» или комплект.</p>
+          <p>Исполнитель готовит для Заказчика персональную письменную консультацию по выбору места для жизни с использованием модели архетипов: «Куда переехать: город, страна и риски переезда», «Где и когда вы встретите своего человека» или комплект.</p>
           <h3>2. Стоимость и оплата</h3>
-          <p>«Моё место на карте» 3 490 рублей, «Где и когда вы встретите своего человека» 1 490 рублей, комплект «Моё место на карте» и «Где и когда вы встретите своего человека» 4 480 рублей. Оплата производится полностью через платёжный сервис на сайте. Оплата означает полное принятие условий оферты.</p>
+          <p>«Куда переехать: город, страна и риски переезда» 5 490 рублей, «Где и когда вы встретите своего человека» 2 490 рублей, комплект из двух консультаций 6 990 рублей. Оплата производится полностью через платёжный сервис на сайте. Оплата означает полное принятие условий оферты.</p>
           <h3>3. Порядок оказания услуг</h3>
           <p>Перед оплатой Заказчик заполняет анкету на сайте: дату, время и место рождения и контакт для связи. Исполнитель направляет письменную консультацию в Telegram или WhatsApp в течение 3 рабочих дней с момента оплаты. Услуга считается оказанной в момент отправки консультации.</p>
           <h3>4. Ограничения</h3>
@@ -261,9 +281,9 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font-size:
 var PAYFORM = "https://arhetipy.payform.ru/";
 var AFTER_PAY = "https://t.me/zhenya_ustinova";
 var PRODUCTS = {
-  karta: { name: "Моё место на карте", price: 3490 },
-  lyubov: { name: "Где и когда вы встретите своего человека", price: 1490 },
-  karta_lyubov: { name: "Моё место на карте + Где и когда вы встретите своего человека", price: 4480 }
+  karta: { name: "Куда переехать: город, страна и риски переезда", price: 5490 },
+  lyubov: { name: "Где и когда вы встретите своего человека", price: 2490 },
+  karta_lyubov: { name: "Переезд + Где и когда вы встретите своего человека", price: 6990 }
 };
 (function () {
   var dlg = document.getElementById('order'), form = document.getElementById('order-form');
