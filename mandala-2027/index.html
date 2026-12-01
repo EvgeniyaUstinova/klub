@@ -218,6 +218,7 @@ window.hit = function (e) {
     <h3 id="order-title">Анкета</h3>
     <p>Расшифровка прогностики 2027, 5 990 ₽</p>
     <label>Имя<input name="name" required autocomplete="name"></label>
+    <label>Почта (пришлём ссылку на расшифровку)<input name="email" type="email" required autocomplete="email" placeholder="name@mail.ru"></label>
     <label>Телефон<input name="phone" type="tel" required autocomplete="tel" value="+7" minlength="12"></label>
     <label>Дата рождения<input name="date" required placeholder="15.06.1990" inputmode="numeric"></label>
     <div class="two">
@@ -350,7 +351,7 @@ var PAYFORM = "https://arhetipy.payform.ru/";
     }
     var date = dm[1].padStart(2, '0') + '.' + dm[2].padStart(2, '0') + '.' + dm[3];
     var k = btoa(unescape(encodeURIComponent(JSON.stringify({ n: f.name.value.trim(), d: date })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    var extra = 'Имя: ' + f.name.value + '; дата рождения: ' + date + '; ' + f.messenger.value + ': ' + f.contact.value + '; ссылка: ' + base + 'r/?k=' + k;
+    var extra = 'Имя: ' + f.name.value + '; дата рождения: ' + date + '; Почта: ' + f.email.value.trim() + '; ' + f.messenger.value + ': ' + f.contact.value + '; ссылка: ' + base + 'r/?k=' + k;
     var q = new URLSearchParams();
     q.set('do', 'pay');
     q.set('order_id', 'prog2027auto-' + Date.now());
@@ -358,6 +359,7 @@ var PAYFORM = "https://arhetipy.payform.ru/";
     q.set('products[0][price]', '5990');
     q.set('products[0][quantity]', '1');
     q.set('customer_phone', f.phone.value);
+    q.set('customer_email', f.email.value.trim());
     q.set('customer_extra', extra);
     q.set('urlSuccess', base + 'r/?k=' + k);
     var url = PAYFORM + '?' + q.toString(); hit('pay');
