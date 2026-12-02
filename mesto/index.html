@@ -345,5 +345,6 @@ var PRODUCTS = {
   if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
 })();
 </script>
+<script>document.querySelectorAll('input[name="date"]').forEach(function(i){i.setAttribute("maxlength","10");i.addEventListener("input",function(){var d=i.value.replace(/\D/g,"").slice(0,8),o=d.slice(0,2);if(d.length>2)o+="."+d.slice(2,4);if(d.length>4)o+="."+d.slice(4);i.value=o;});});</script>
 </body>
 </html>
