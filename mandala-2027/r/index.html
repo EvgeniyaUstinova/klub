@@ -13,6 +13,7 @@
 .ui .save{background:#f3ece0;color:#17141d;font-weight:700;border-radius:999px;padding:10px 18px;text-decoration:none;display:inline-block}
 .ui .save.tg{background:#2aabee;color:#fff}
 .ui .dl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ui [hidden]{display:none!important}
 .ui .hint{flex-basis:100%;text-align:center;font-size:13px;color:#b9afc6}
 html{background:#e9e4dc}
 #doc{max-width:210mm;margin:16px auto;background:#fff;padding:16mm;box-sizing:border-box}
@@ -48,7 +49,8 @@ window.hit = function (e) {
 <div class="ui" id="ui" hidden>
   <button type="button" data-v="short">Кратко и по делу</button>
   <button type="button" data-v="full">Полная версия</button>
-  <div class="dl"><a class="save" id="dl-short" href="#">⬇ Скачать «Кратко и по делу»</a><a class="save" id="dl-full" href="#">⬇ Скачать полную версию</a><a class="save tg" onclick="hit('tg')" href="https://t.me/ustinova_arhetip_bot?start=link_1frcZtaPDI" target="_blank" rel="noopener">Получить оба файла в Телеграм</a></div>
+  <div class="dl" id="dl-exam-box" hidden><a class="save" id="dl-exam" href="#">⬇ Скачать «Экзамен 2027»</a><a class="save tg" id="go-full" href="../?e=1#offer">Полная расшифровка за 5 500 ₽</a></div>
+  <div class="dl" id="dl-main"><a class="save" id="dl-short" href="#">⬇ Скачать «Кратко и по делу»</a><a class="save" id="dl-full" href="#">⬇ Скачать полную версию</a><a class="save tg" onclick="hit('tg')" href="https://t.me/ustinova_arhetip_bot?start=link_1frcZtaPDI" target="_blank" rel="noopener">Получить оба файла в Телеграм</a></div>
   <div class="hint" id="dl-wait" hidden>Собираю файл, это занимает до минуты. Он скачается сам, страницу не закрывайте.</div>
   <div class="hint">Сохраните ссылку на эту страницу, по ней расшифровка открывается в любой момент.</div>
 </div>
@@ -127,6 +129,47 @@ function compose(D, name, d, m, y, full) {
   }
   return h;
 }
+
+const OFFER = [['ПГ','С чего начнётся год и какую энергию важно в себе взрастить.'],['УГ','Про что будет 2027 и чему он будет вас учить.'],['ЭНГ','Что, кто и какие сценарии будут уводить в минус и съедать вашу энергию.'],['МНГ','Как действовать и принимать решения в 2027, чтобы год шёл в плюс.'],['ПТГ','Ситуация, через которую год вас проверит.'],['СПГ','Привычный сценарий, который будет уводить в минус и мешать сдать экзамен.'],['СЗГ','Неосознаваемый страх, который будет мешать росту.'],['ТПГ','Энергия, которую в детстве заблокировали и которую в 2027 важно себе позволить.'],['ЭДГ','Тема, через которую будет утекать энергия.'],['ТРГ','Сила, на которую можно опираться весь год при любых обстоятельствах.'],['ИЭГ','То истинное желание, которого просит душа.']];
+function mandalaExam(v, D) {
+  const W = 1300, H = 1060, cx = 650, cy = 530, RO = 340, RI = 200, G = '#f2d58a', INK = '#fff8e6', MUT = '#e8eefc', FILL = 'rgba(10,24,60,.75)', HOT = '#fff3c4';
+  const pt = (r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)], f = x => x.toFixed(1);
+  const MAIN = ['ПТГ','МНГ','ЭГ','УГ','ПГ','ЭНГ'], SH = ['ТРГ','ИЭГ','СПГ','СЗГ','ТПГ','ЭДГ'], A = [0,60,120,180,240,300];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Manrope, sans-serif"><defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="14"/></filter><radialGradient id="rg"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${RO}" fill="none" stroke="${G}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${RI}" fill="none" stroke="${G}" stroke-width="1.4"/>`;
+  [0, 1].forEach(k => { s += `<polygon points="${A.filter((_, i) => i % 2 === k).map(a => pt(RI, a).map(f).join(',')).join(' ')}" fill="none" stroke="${G}" stroke-width="1.4"/>`; });
+  s += `<text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="${G}" font-size="26" font-weight="400">Сила 11</text>`;
+  MAIN.forEach((k, i) => {
+    const a = A[i], [x, y] = pt(RO, a), n = v[k], hot = k === 'ЭГ';
+    if (hot) s += `<circle cx="${f(x)}" cy="${f(y)}" r="95" fill="url(#rg)"/><circle cx="${f(x)}" cy="${f(y)}" r="62" fill="none" stroke="${HOT}" stroke-width="8" filter="url(#glow)"/><circle cx="${f(x)}" cy="${f(y)}" r="58" fill="none" stroke="${HOT}" stroke-width="2.5"/>`;
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="46" fill="${FILL}" stroke="${G}" stroke-width="2.4"/><text x="${f(x)}" y="${f(y + 12)}" text-anchor="middle" fill="${INK}" font-size="34" font-weight="400">${n}</text>`;
+    const lines = wrap(D.FULL[k], 15).concat([D.NAMES[n]]);
+    let lx, ly, anc;
+    if (a === 0) { lx = x; ly = y - 70 - 35 * (lines.length - 1); anc = 'middle'; }
+    else if (a === 180) { lx = x; ly = y + 76; anc = 'middle'; }
+    else if (a === 60 || a === 120) { lx = x + (hot ? 72 : 58); ly = y - 15 * (lines.length - 1) + 8; anc = 'start'; }
+    else { lx = x - 58; ly = y - 15 * (lines.length - 1) + 8; anc = 'end'; }
+    lines.forEach((t, j) => { const last = j === lines.length - 1;
+      s += `<text x="${f(lx)}" y="${f(ly + j * 36)}" text-anchor="${anc}" fill="${hot ? HOT : (last ? MUT : G)}" font-size="${hot ? (last ? 31 : 34) : (last ? 29 : 31)}" font-weight="400">${esc(t)}</text>`; });
+  });
+  SH.forEach((k, i) => {
+    const a = A[i], [x, y] = pt(RI, a), n = v[k];
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="34" fill="${FILL}" stroke="${G}" stroke-width="1.8"/><text x="${f(x)}" y="${f(y + 9)}" text-anchor="middle" fill="${INK}" font-size="26" font-weight="400">${n}</text>`;
+    let [lx, ly] = pt(112, a); const lines = wrap(D.FULL[k], 13); ly = ly - 13 * (lines.length - 1) + 7;
+    lines.forEach((t, j) => { s += `<text x="${f(lx)}" y="${f(ly + j * 26)}" text-anchor="middle" fill="${G}" font-size="22" font-weight="400">${esc(t)}</text>`; });
+  });
+  return s + '</svg>';
+}
+function composeExam(D, name, d, m, y) {
+  const v = calc(d, m, y), ds = String(d).padStart(2, '0') + '.' + String(m).padStart(2, '0') + '.' + y;
+  let h = `<div class="cover dark" style="background-image:linear-gradient(rgba(8,20,52,.6),rgba(8,20,52,.35) 40%,rgba(8,20,52,.55) 66%,rgba(8,20,52,0) 80%),url(img/oblozhka_les.jpg)"><div class="label">Евгения Устинова · архетипы</div><h1>Экзамен 2027</h1><p class="ver">Что проверит ваш год и как его сдать</p><p class="who">${esc(name)} · ${ds}</p><div class="mand">${mandalaExam(v, D)}</div></div>`;
+  h += '<div class="introp"><h2>Почему экзамен</h2><p>Из всех позиций года экзамен сильнее всего влияет на деньги и качество жизни, причём не только в 2027, но и в 2028 году. Поэтому начинать знакомство со своим годом стоит с него.</p><p>У экзамена всегда два сценария. Какой из них случится, зависит от ваших шагов.</p></div>';
+  h += `<section class="pos">${D.full['ЭГ'][v['ЭГ']]}</section>`;
+  h += '<section class="pos br final"><div class="part"><div class="label">Дальше</div><h2>Экзамен это одна позиция из двенадцати</h2></div><p>Экзамен показывает, что проверит год. Как он будет проверять, зависит от остальных позиций мандалы: с чего начнётся год, чему он учит, где будет утекать энергия и на что можно опереться. Вот ваши архетипы в остальных одиннадцати позициях и про что каждая из них:</p>'
+    + OFFER.map(([k, t]) => `<div class="frow"><div class="fk">${esc(D.FULL[k])}<br><b>${D.NAMES[v[k]]} ${v[k]}</b></div><div>${esc(t)}</div></div>`).join('')
+    + '<div class="box gold"><h4>Полная расшифровка 2027</h4><p>Все двенадцать позиций, сильные и слабые стороны года, что будет выбешивать и что станет наградой года, итог на одной странице. Два файла: «Кратко и по делу» и «Мне интересно почитать».</p><p>Для вас 5 500 ₽ вместо 5 990 ₽: 490 ₽ за экзамен засчитываются.</p></div></section>';
+  return h;
+}
 function decode(k) {
   try { const s = decodeURIComponent(escape(atob(k.replace(/-/g, '+').replace(/_/g, '/')))); const p = JSON.parse(s); return p; } catch (e) { return null; }
 }
@@ -135,7 +178,7 @@ const doc = document.getElementById('doc');
 if (!data || !data.d) { doc.innerHTML = '<p class="msg">Ссылка неполная. Напишите Евгении в Телеграм <a href="https://t.me/zhenya_ustinova">@zhenya_ustinova</a>, и она пришлёт вашу прогностику.</p>'; return; }
 const [d, m, y] = data.d.split('.').map(Number);
 fetch('prog2027.json').then(r => r.json()).then(D => {
-  hit('paid');
+  if (q.get('v') !== 'exam') hit('paid');
   document.getElementById('ui').hidden = false;
   const show = full => {
     document.getElementById('docstyle').textContent = D[full ? 'css_full' : 'css_short'];
@@ -148,7 +191,17 @@ fetch('prog2027.json').then(r => r.json()).then(D => {
   const k0 = q.get('k') || '', W = 'https://prognostika.ustinova-arhetipy.workers.dev/pdf?k=' + encodeURIComponent(k0) + '&v=';
   ['short', 'full'].forEach(v => { const a = document.getElementById('dl-' + v); a.href = W + v;
     a.addEventListener('click', () => { hit('dl'); const w = document.getElementById('dl-wait'); w.hidden = false; clearTimeout(w._t); w._t = setTimeout(() => { w.hidden = true; }, 60000); }); });
-  show(q.get('v') === 'full');
+  if (q.get('v') === 'exam') {
+    hit('paid_exam');
+    document.querySelectorAll('.ui [data-v]').forEach(b => b.hidden = true);
+    document.getElementById('dl-main').hidden = true; document.getElementById('dl-exam-box').hidden = false;
+    const a = document.getElementById('dl-exam'); a.href = W + 'exam';
+    a.addEventListener('click', () => { hit('dl'); const w = document.getElementById('dl-wait'); w.hidden = false; clearTimeout(w._t); w._t = setTimeout(() => { w.hidden = true; }, 60000); });
+    document.getElementById('go-full').href = '../?e=1&k=' + encodeURIComponent(k0) + '#offer';
+    document.getElementById('docstyle').textContent = D.css_full; document.body.className = 'full';
+    doc.innerHTML = composeExam(D, data.n || '', d, m, y);
+    document.title = 'Экзамен 2027 ' + (data.n || '') + ' ' + data.d;
+  } else show(q.get('v') === 'full');
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => document.body.classList.add('ready'));
 }).catch(() => { doc.innerHTML = '<p class="msg">Не получилось загрузить. Обновите страницу.</p>'; });
 })();
