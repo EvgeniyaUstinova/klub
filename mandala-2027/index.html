@@ -85,6 +85,10 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .svc p { margin: 0; opacity: .85; }
 .svc-price { font-weight: 700; }
 .svc .btn { justify-self: start; }
+.exam{margin:26px 0 6px;padding:20px;border:1.5px solid #d4ad55;border-radius:18px;background:rgba(212,173,85,.08)}
+.exam h3{font-family:Prata,serif;font-weight:400;font-size:24px;margin:4px 0 10px;color:#e7c675}
+.exam-link{margin-top:12px}.exam-link a{color:inherit}
+.full-off{margin:10px 0 0;font-weight:600;color:#8a6420}
 </style>
 <script>
 window.hit = function (e) {
@@ -136,6 +140,7 @@ window.hit = function (e) {
       <h2>Что всё это значит именно для тебя</h2>
       <p>В расшифровке каждая позиция описана для твоего архетипа: как пройти экзамен года, где утекает энергия и на что опираться весь год.</p>
       <a class="btn" id="buy" href="#offer">Хочу расшифровку</a>
+      <p class="exam-link"><a href="#exam">Или начните с экзамена года за 490 ₽</a></p>
     </div>
     <p class="note">Архетипы показывают, где будет легко, а где придётся постараться. Как прожить год, решаешь ты.</p>
   </div>
@@ -181,6 +186,14 @@ window.hit = function (e) {
     <div class="price"><b>5 990 ₽</b><span>оба файла сразу после оплаты</span></div>
     <button class="btn" type="button" id="pay-open">Получить расшифровку</button>
     <p class="big-note">После оплаты вернитесь в браузер на эту страницу: расшифровка откроется сама, и вы сможете скачать файлы самостоятельно. А также письмо с двумя PDF во вложении придёт вам на почту.</p>
+    <div class="exam" id="exam">
+      <div class="label">Начать с одной позиции</div>
+      <h3>Экзамен 2027</h3>
+      <p>Экзамен года сильнее всего влияет на деньги и качество жизни в 2027 и в 2028 году. В файле: что проверит ваш год, что может происходить, как это выглядит в жизни, два сценария и как экзамен сдать. Около 8 страниц.</p>
+      <p>Если потом захотите всю расшифровку, 490 ₽ засчитаются: полная будет стоить 5 500 ₽.</p>
+      <div class="price"><b>490 ₽</b><span>файл сразу после оплаты и на почту</span></div>
+      <button class="btn ghost" type="button" id="exam-open">Хочу экзамен за 490 ₽</button>
+    </div>
     <p style="margin-top:14px"><a class="btn ghost" href="https://t.me/+mjYiTtzw1_YzNTU6" target="_blank" rel="noopener">Почитать отзывы о прогностиках</a></p>
   </section>
 
@@ -201,7 +214,7 @@ window.hit = function (e) {
       <h4>1. Предмет</h4>
       <p>Исполнитель предоставляет Заказчику персональную расшифровку «Прогностика 2027» в формате коучинга и саморазвития с использованием модели архетипов как инструмента: мандала года по дате рождения и описание её позиций, в двух электронных файлах.</p>
       <h4>2. Стоимость и оплата</h4>
-      <p>Стоимость 5 990 рублей. Оплата производится полностью через платёжный сервис на сайте. Оплата означает полное принятие условий оферты.</p>
+      <p>Стоимость расшифровки 5 990 рублей. Стоимость «Экзамена 2027» (одна позиция мандалы, один электронный файл) 490 рублей; для Заказчика, оплатившего «Экзамен 2027», полная расшифровка стоит 5 500 рублей. Оплата производится полностью через платёжный сервис на сайте. Оплата означает полное принятие условий оферты.</p>
       <h4>3. Порядок оказания услуг</h4>
       <p>Перед оплатой Заказчик заполняет анкету: имя, дату рождения и контакт для связи. Сразу после оплаты Заказчику открывается страница с расшифровкой, где её можно сохранить в PDF. Если страница не открылась, Исполнитель присылает расшифровку в Telegram или WhatsApp.</p>
       <h4>4. Ограничения</h4>
@@ -226,7 +239,7 @@ window.hit = function (e) {
       <label>Куда написать<select name="messenger"><option>Telegram</option><option>WhatsApp</option></select></label>
       <label>Ник или номер<input name="contact" required placeholder="@username"></label>
     </div>
-    <p class="big-note">После оплаты вернитесь в браузер на эту страницу: расшифровка откроется сама, и вы сможете скачать файлы самостоятельно. А также письмо с двумя PDF во вложении придёт вам на почту.</p>
+    <p class="big-note" id="order-hint">После оплаты вернитесь в браузер на эту страницу: расшифровка откроется сама, и вы сможете скачать файлы самостоятельно. А также письмо с двумя PDF во вложении придёт вам на почту.</p>
     <label class="check"><input type="checkbox" name="agree" required>Соглашаюсь с офертой и политикой конфиденциальности</label>
     <p class="note" id="order-note" role="alert" hidden></p>
     <div class="actions">
@@ -332,12 +345,23 @@ var PAYFORM = "https://arhetipy.payform.ru/";
 (function () {
   var dlg = document.getElementById('order'), form = document.getElementById('order-form'), note = document.getElementById('order-note');
   var base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '').replace(/\/?$/, '/');
-  document.getElementById('pay-open').addEventListener('click', function () {
-    var d = document.getElementById('d').value, y = document.getElementById('y').value, m = sel.value;
-    if (d && y && m && !form.elements.date.value) form.elements.date.value = String(d).padStart(2, '0') + '.' + String(m).padStart(2, '0') + '.' + y;
-    note.hidden = true; hit('buy');
+  var mode = 'full', qs = new URLSearchParams(location.search), promo = qs.get('e') === '1';
+  var PRICE = promo ? 5500 : 5990, ttl = document.querySelector('#order-form > p');
+  if (promo) {
+    document.querySelectorAll('.offer .price b').forEach(function (b, i) { if (i === 0) b.innerHTML = '5 500 ₽ <s style="font-weight:400;opacity:.6">5 990 ₽</s>'; });
+    var pk = qs.get('k'); if (pk) { try { var pp = JSON.parse(decodeURIComponent(escape(atob(pk.replace(/-/g, '+').replace(/_/g, '/'))))); if (pp.n) form.elements.name.value = pp.n; if (pp.d) form.elements.date.value = pp.d; } catch (x) {} }
+  }
+  function openForm(m) {
+    mode = m;
+    var d = document.getElementById('d').value, y = document.getElementById('y').value, mm = sel.value;
+    if (d && y && mm && !form.elements.date.value) form.elements.date.value = String(d).padStart(2, '0') + '.' + String(mm).padStart(2, '0') + '.' + y;
+    ttl.textContent = m === 'exam' ? 'Экзамен 2027, 490 ₽' : 'Расшифровка прогностики 2027, ' + (PRICE === 5500 ? '5 500' : '5 990') + ' ₽';
+    document.getElementById('order-hint').textContent = m === 'exam' ? 'После оплаты вернитесь в браузер на эту страницу: экзамен откроется сам, и вы сможете скачать файл. А также письмо с PDF во вложении придёт вам на почту.' : 'После оплаты вернитесь в браузер на эту страницу: расшифровка откроется сама, и вы сможете скачать файлы самостоятельно. А также письмо с двумя PDF во вложении придёт вам на почту.';
+    note.hidden = true; hit(m === 'exam' ? 'buy_exam' : 'buy');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-  });
+  }
+  document.getElementById('pay-open').addEventListener('click', function () { openForm('full'); });
+  document.getElementById('exam-open').addEventListener('click', function () { openForm('exam'); });
   document.getElementById('order-close').addEventListener('click', function () { dlg.close(); });
   form.elements.messenger.addEventListener('change', function () {
     form.elements.contact.placeholder = this.value === 'WhatsApp' ? '+7 900 000-00-00' : '@username';
@@ -353,19 +377,20 @@ var PAYFORM = "https://arhetipy.payform.ru/";
     }
     var date = dm[1].padStart(2, '0') + '.' + dm[2].padStart(2, '0') + '.' + dm[3];
     var k = btoa(unescape(encodeURIComponent(JSON.stringify({ n: f.name.value.trim(), d: date })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    var extra = 'Имя: ' + f.name.value + '; дата рождения: ' + date + '; Почта: ' + f.email.value.trim() + '; ' + f.messenger.value + ': ' + f.contact.value + '; ссылка: ' + base + 'r/?k=' + k;
+    var ex = mode === 'exam', link = base + 'r/?k=' + k + (ex ? '&v=exam' : '');
+    var extra = (ex ? 'Экзамен 2027; ' : (PRICE === 5500 ? 'Расшифровка после экзамена; ' : '')) + 'Имя: ' + f.name.value + '; дата рождения: ' + date + '; Почта: ' + f.email.value.trim() + '; ' + f.messenger.value + ': ' + f.contact.value + '; ссылка: ' + link;
     var q = new URLSearchParams();
     q.set('do', 'pay');
-    q.set('order_id', 'p27-' + k + '.' + Date.now());
-    q.set('products[0][name]', 'Расшифровка прогностики 2027');
-    q.set('products[0][price]', '5990');
+    q.set('order_id', (ex ? 'e27-' : 'p27-') + k + '.' + Date.now());
+    q.set('products[0][name]', ex ? 'Экзамен 2027' : 'Расшифровка прогностики 2027');
+    q.set('products[0][price]', ex ? '490' : String(PRICE));
     q.set('products[0][quantity]', '1');
     q.set('customer_phone', f.phone.value);
     q.set('customer_email', f.email.value.trim());
     q.set('customer_extra', extra);
-    q.set('urlSuccess', base + 'r/?k=' + k);
+    q.set('urlSuccess', link);
     q.set('urlNotification', 'https://prognostika.ustinova-arhetipy.workers.dev/prodamus');
-    var url = PAYFORM + '?' + q.toString(); hit('pay');
+    var url = PAYFORM + '?' + q.toString(); hit(ex ? 'pay_exam' : 'pay');
     try { window.open(url, '_blank', 'noopener'); } catch (err) {}
     note.textContent = '';
     var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
