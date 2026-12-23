@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Практики</title>
+<meta name="apple-mobile-web-app-title" content="Практики">
+<meta name="description" content="Добавьте значок на экран телефона, чтобы открывать клуб практик Евгении Устиновой в Telegram.">
+<meta property="og:title" content="Практики · Евгения Устинова">
+<meta property="og:description" content="Как добавить значок клуба на экран iPhone или Android">
+<meta property="og:image" content="https://evgeniyaustinova.github.io/klub/app/icon-512.png">
+<meta name="application-name" content="Практики">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fcf8f2">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="manifest" href="./app.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding: max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));background:#fcf8f2;color:#292334;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100%,450px);min-width:0;text-align:center}
+.eyebrow{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#7a5733;margin:0 auto 20px}
+.preview{margin:0 auto 24px;padding:24px 12px 19px;border-radius:26px;overflow:hidden;position:relative;isolation:isolate;color:#fff;background:#544456}
+.preview:before{content:"";position:absolute;inset:-38px;background:linear-gradient(180deg,rgba(49,33,49,.16),rgba(40,24,46,.65)),url(icon-192.png) center 46%/cover;filter:blur(19px);z-index:-1}
+.preview img{display:block;width:94px;height:94px;margin:auto;border-radius:22.5%;box-shadow:0 6px 14px #23153240}
+.preview figcaption{font-size:16px;font-weight:500;line-height:1.2;margin-top:8px;text-shadow:0 1px 5px #221737}
+h1{font:normal clamp(27px,6.6vw,33px)/1.13 Georgia,"Times New Roman",serif;margin:0 auto 18px;letter-spacing:-.02em}
+ol{padding:0;margin:0 auto 20px;list-style:none;text-align:left;counter-reset:item}
+li{margin:0;padding:13px 0;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;border-bottom:1px solid #e8dfd3}
+li:last-child{border-bottom:0}
+li:before{counter-increment:item;content:counter(item);color:#74532d;background:#f1e7d8;border-radius:50%;height:30px;display:grid;place-items:center;font:18px Georgia,serif}
+strong{font-weight:600}
+svg{vertical-align:-4px;color:#76511e}
+a{color:#523a63;text-underline-offset:3px}
+.open{display:flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;padding:15px 14px;background:#352541;border-radius:16px;color:#fff;font-size:16px;font-weight:600}
+.open svg{color:#efcc98;flex-shrink:0}
+p{margin:14px auto 0;color:#685e6b;font-size:14px}
+#copy{border:0;background:transparent;color:#523a63;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:10px 6px;min-height:44px}
+#address{display:block;width:100%;margin:0 auto 12px;padding:8px;font-size:16px;text-align:center;border:1px solid #d2c9bc;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #9a7c43;outline-offset:3px}
+[hidden]{display:none!important}
+@media(min-width:650px){.preview{padding:38px 0 30px}.preview img{width:116px;height:116px}}
+@media(max-height:700px){.preview{padding:17px 0 14px;margin-bottom:16px}.preview img{width:70px;height:70px}li{padding:10px 0}.eyebrow{margin-bottom:13px}h1{margin-bottom:10px}ol{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Клуб Евгении Устиновой</div>
+<figure class="preview">
+<img src="./icon-192.png" width="192" height="192" alt="Профиль девушки на фоне облаков и холмов">
+<figcaption>Практики</figcaption>
+</figure>
+<section id="install">
+<h1>Добавить на экран «Домой»</h1>
+<ol id="ios">
+<li><div>Откройте эту страницу в <strong>Safari</strong>. Нажмите <svg width="20" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v12h16V10h-3"/></svg> <strong>«Поделиться»</strong>. В некоторых версиях Safari эта кнопка в меню «…».</div></li>
+<li><div>Выберите <strong>«На экран „Домой“»</strong>. Если пункт скрыт, разверните список действий.</div></li>
+<li><div>Проверьте подпись <strong>«Практики»</strong>. Если есть переключатель «Открывать как веб-приложение», включите его. Нажмите <strong>«Добавить»</strong>.</div></li>
+</ol>
+<ol id="android" hidden>
+<li><div>Откройте эту страницу в <strong>Chrome</strong>. Нажмите <strong>«⋮»</strong>.</div></li>
+<li><div>Выберите <strong>«Добавить на главный экран»</strong>, затем «Установить», если доступно.</div></li>
+<li><div>Подтвердите установку и откройте <strong>«Практики»</strong> с главного экрана.</div></li>
+</ol>
+<div style="margin:-10px auto 16px">
+<p style="margin:0">Если вы в Telegram, откройте меню «…» и выберите внешний браузер или скопируйте ссылку.</p>
+<button type="button" id="copy" aria-live="polite">Скопировать ссылку для браузера</button>
+<input hidden id="address" readonly aria-label="Адрес для открытия в браузере">
+</div>
+</section>
+<section id="launch" hidden>
+<h1>Вход в клуб</h1>
+<p style="margin:0 auto 22px">Если Telegram не открылся автоматически, нажмите кнопку ниже.</p>
+</section>
+<a class="open" id="link" href="https://t.me/ustinova_arhetip_bot/praktiki?startapp"><span id="label">Открыть клуб в Telegram</span></a>
+<p id="note">Для входа нужен Telegram. Кнопка открывает клуб без установки ярлыка.</p>
+<a id="native" hidden href="tg://resolve?domain=ustinova_arhetip_bot&amp;startapp&amp;appname=praktiki">Открыть в приложении</a>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+byId('copy').addEventListener('click',async ()=>{
+ const link=new URL('./',location.href).href;
+ try{
+  await navigator.clipboard.writeText(link);
+  byId('copy').textContent='Ссылка скопирована';
+ }catch{
+  const field=byId('address');
+  field.value=link;
+  field.hidden=false;
+  field.focus();
+  field.select();
+  byId('copy').textContent='Скопируйте адрес из поля ниже';
+ }
+});
+const standalone=navigator.standalone===true || window.matchMedia('(display-mode: standalone)').matches;
+if(standalone){
+ byId('install').hidden=true;
+ byId('launch').hidden=false;
+ byId('note').hidden=true;
+ let lastLaunch=0;
+ function openClub(){
+  if(document.visibilityState!=='visible'||Date.now()-lastLaunch<5000)return;
+  lastLaunch=Date.now();
+  byId('native').click();
+ }
+ byId('link').addEventListener('click',()=>{lastLaunch=Date.now()});
+ document.addEventListener('visibilitychange',openClub);
+ openClub();
+}else if(/Android/i.test(navigator.userAgent)){
+ byId('ios').hidden=true;byId('android').hidden=false;
+}
+</script>
+</body></html>
